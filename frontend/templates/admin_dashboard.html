@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Master Workspace</title>
+    <style>
+        /* Modern Reset and System Base Elements */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: #0f172a; /* Uniform deep slate theme */
+            color: #f8fafc;
+            min-height: 100vh;
+            display: flex;
+        }
+
+        /* Control Panel Layout Wrapper */
+        .dashboard-container {
+            display: flex;
+            width: 100%;
+        }
+
+        /* Sidebar Navigation Layout */
+        .sidebar {
+            width: 280px;
+            background-color: #1e293b;
+            border-right: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 30px 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: fixed;
+            height: 100vh;
+        }
+
+        .sidebar-brand h2 {
+            font-size: 1.4rem;
+            color: #3b82f6;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            margin-bottom: 4px;
+        }
+
+        .sidebar-brand p {
+            color: #64748b;
+            font-size: 0.85rem;
+        }
+
+        .nav-menu {
+            margin-top: 40px;
+            list-style: none;
+            flex-grow: 1;
+        }
+
+        .nav-item {
+            padding: 12px 16px;
+            color: #94a3b8;
+            font-size: 0.95rem;
+            font-weight: 500;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-item.active {
+            background-color: rgba(59, 130, 246, 0.1);
+            color: #3b82f6;
+            font-weight: 600;
+        }
+
+        .logout-btn {
+            display: block;
+            text-align: center;
+            padding: 12px;
+            background-color: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.2);
+            color: #fca5a5;
+            text-decoration: none;
+            font-weight: 600;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .logout-btn:hover {
+            background-color: #ef4444;
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(239, 68, 68, 0.2);
+        }
+
+        /* Main Workspace Content Board */
+        .main-content {
+            margin-left: 280px;
+            flex-grow: 1;
+            padding: 40px;
+            width: calc(100% - 280px);
+        }
+
+        /* Workspace Upper Header */
+        .header-section {
+            margin-bottom: 36px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            padding-bottom: 24px;
+        }
+
+        .welcome-msg h1 {
+            font-size: 1.85rem;
+            font-weight: 600;
+            color: #ffffff;
+        }
+
+        .welcome-msg p {
+            color: #94a3b8;
+            font-size: 0.95rem;
+            margin-top: 4px;
+        }
+
+        /* Modular Section Panels */
+        .panel-card {
+            background-color: #1e293b;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 36px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .panel-card h3 {
+            font-size: 1.25rem;
+            color: #ffffff;
+            margin-bottom: 20px;
+            font-weight: 600;
+            border-left: 4px solid #3b82f6;
+            padding-left: 12px;
+        }
+
+        /* Elegant Form Elements alignment */
+        .inline-form {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+            background: rgba(15, 23, 42, 0.4);
+            padding: 16px;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        .inline-form input {
+            background: #0f172a;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #ffffff;
+            padding: 10px 14px;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            outline: none;
+            flex: 1;
+            min-width: 160px;
+            transition: all 0.3s ease;
+        }
+
+        .inline-form input:focus {
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+        }
+
+        .inline-form button {
+            background: #3b82f6;
+            color: #ffffff;
+            border: none;
+            padding: 10px 20px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .inline-form button:hover {
+            background: #2563eb;
+        }
+
+        /* Responsive Master Workspace Data Tables */
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.9rem;
+        }
+
+        th {
+            background-color: #111827;
+            color: #94a3b8;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 14px 18px;
+            font-size: 0.75rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 14px 18px;
+            color: #cbd5e1;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+            line-height: 1.4;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover td {
+            background-color: rgba(255, 255, 255, 0.01);
+        }
+
+        /* Custom Badges & Actions Pills */
+        .badge-text {
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        .text-muted {
+            color: #64748b;
+            font-size: 0.85rem;
+        }
+
+        /* Action Anchor Links styling */
+        .action-link {
+            color: #3b82f6;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .action-link:hover {
+            color: #60a5fa;
+            text-decoration: underline;
+        }
+
+        .action-link.danger {
+            color: #f87171;
+        }
+
+        .action-link.danger:hover {
+            color: #f87171;
+        }
+
+        .handler-tag {
+            display: inline-block;
+            font-size: 0.8rem;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 2px 6px;
+            border-radius: 4px;
+            margin-top: 2px;
+            color: #e2e8f0;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="dashboard-container">
+        
+        <!-- Left Admin Navigation Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-top">
+                <div class="sidebar-brand">
+                    <h2>Master Admin</h2>
+                    <p>Management Console</p>
+                </div>
+                <ul class="nav-menu">
+                    <li class="nav-item active">⚙️ Control Center</li>
+                </ul>
+            </div>
+            <a href="{% url 'logout' %}" class="logout-btn">Logout Account</a>
+        </div>
+
+        <!-- Right Main Workspace Panels -->
+        <div class="main-content">
+            
+            <div class="header-section">
+                <div class="welcome-msg">
+                    <h1>Welcome, {{ admin.user.username }}</h1>
+                    <p>System Administrator Profile • Full Read/Write Privileges Active</p>
+                </div>
+            </div>
+
+            <!-- PANEL 1: Setup Class Sections -->
+            <div class="panel-card">
+                <h3>1. Setup Class Sections</h3>
+                
+                <!-- Django Creation Action Post Form -->
+                <form method="POST" class="inline-form">
+                    {% csrf_token %}
+                    <input type="hidden" name="action" value="create_section">
+                    <input type="text" name="section_name" placeholder="Section Name (e.g. 10-A)" required>
+                    <input type="text" name="room_number" placeholder="Room Number">
+                    <input type="text" name="floor" placeholder="Floor Level">
+                    <button type="submit">Add Section</button>
+                </form>
+
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Class</th>
+                                <th>Location</th>
+                                <th>Maths Handler</th>
+                                <th>Science Handler</th>
+                                <th>English Handler</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for sec in sections %}
+                            <tr>
+                                <td class="badge-text">{{ sec.name }}</td>
+                                <td>Room {{ sec.room_number|default:"TBD" }}, Floor {{ sec.floor|default:"TBD" }}</td>
+                                <td><span class="handler-tag">{{ sec.maths_teacher.profile.user.username|default:"Unassigned" }}</span></td>
+                                <td><span class="handler-tag">{{ sec.science_teacher.profile.user.username|default:"Unassigned" }}</span></td>
+                                <td><span class="handler-tag">{{ sec.english_teacher.profile.user.username|default:"Unassigned" }}</span></td>
+                                <td>
+                                    <a class="action-link" href="{% url 'edit_section_handlers' sec.id %}">Assign Subject Handlers</a>
+                                </td>
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="6" class="text-muted" style="text-align: center; padding: 20px;">No class sections configured yet.</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- PANEL 2: Staff Directory -->
+            <div class="panel-card">
+                <h3>2. Staff Directory (All Fields)</h3>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Staff ID</th>
+                                <th>Username</th>
+                                <th>Dept</th>
+                                <th>Qualification</th>
+                                <th>Contact Details</th>
+                                <th>Gender</th>
+                                <th>Joining Date</th>
+                                <th>Blood Group</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for s in staff %}
+                            <tr>
+                                <td><code>{{ s.staff_id_code|default:"Not Set" }}</code></td>
+                                <td class="badge-text">{{ s.profile.user.username }}</td>
+                                <td>{{ s.department }}</td>
+                                <td>{{ s.qualification|default:"-" }}</td>
+                                <td>
+                                    <span style="display:block; font-size:0.85rem;">📞 {{ s.phone_number|default:"-" }}</span>
+                                    <span style="display:block; font-size:0.85rem; color:#94a3b8;">✉️ {{ s.email_address|default:"-" }}</span>
+                                </td>
+                                <td>{{ s.get_gender_display }}</td>
+                                <td>{{ s.date_of_joining|default:"-" }}</td>
+                                <td style="color:#fca5a5;">{{ s.blood_group|default:"-" }}</td>
+                                <td>
+                                    <a class="action-link" href="{% url 'edit_user' s.profile.id_uuid %}">Modify</a> 
+                                    <span class="text-muted">|</span> 
+                                    <a class="action-link danger" href="{% url 'delete_user' s.profile.id_uuid %}" onclick="return confirm('Delete this record permanently?')">Remove</a>
+                                </td>
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="9" class="text-muted" style="text-align: center; padding: 20px;">No registered staff entries found.</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- PANEL 3: Student Directory -->
+            <div class="panel-card">
+                <h3>3. Student Directory (All Fields)</h3>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Roll No</th>
+                                <th>Username</th>
+                                <th>Assigned Section</th>
+                                <th>Parent Info</th>
+                                <th>Emergency Contact</th>
+                                <th>DOB</th>
+                                <th>Gender</th>
+                                <th>Blood Group</th>
+                                <th>Address</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for std in students %}
+                            <tr>
+                                <td><strong>{{ std.roll_number|default:"Not Set" }}</strong></td>
+                                <td class="badge-text">{{ std.profile.user.username }}</td>
+                                <td><span class="handler-tag" style="background:rgba(59,130,246,0.15); color:#60a5fa;">{{ std.assigned_section.name|default:"Unallocated" }}</span></td>
+                                <td>
+                                    <span style="display:block;">{{ std.parent_name }}</span>
+                                    <span style="display:block; font-size:0.85rem; color:#94a3b8;">📞 {{ std.parent_phone|default:"-" }}</span>
+                                </td>
+                                <td>
+                                    <span style="display:block;">{{ std.emergency_contact_name }}</span>
+                                    <span style="display:block; font-size:0.85rem; color:#94a3b8;">🚨 {{ std.emergency_contact_phone }}</span>
+                                </td>
+                                <td>{{ std.date_of_birth|default:"-" }}</td>
+                                <td>{{ std.get_gender_display }}</td>
+                                <td style="color:#fca5a5;">{{ std.blood_group|default:"-" }}</td>
+                                <td title="{{ std.residential_address }}" style="max-width: 150px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
+                                    {{ std.residential_address|default:"-" }}
+                                </td>
+                                <td>
+                                    <a class="action-link" href="{% url 'edit_user' std.profile.id_uuid %}">Modify</a> 
+                                    <span class="text-muted">|</span> 
+                                    <a class="action-link danger" href="{% url 'delete_user' std.profile.id_uuid %}" onclick="return confirm('Delete this student?')">Remove</a>
+                                </td>
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="10" class="text-muted" style="text-align: center; padding: 20px;">No registered student entries found.</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>

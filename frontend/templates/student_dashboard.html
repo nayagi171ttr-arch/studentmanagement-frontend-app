@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Portal - Dashboard</title>
+    <style>
+        /* Modern Reset and Base Setup */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: #0f172a; /* Sleek deep slate theme */
+            color: #f8fafc;
+            min-height: 100vh;
+            display: flex;
+        }
+
+        /* Dashboard Container Split */
+        .dashboard-container {
+            display: flex;
+            width: 100%;
+        }
+
+        /* Consistent Sidebar Layout */
+        .sidebar {
+            width: 280px;
+            background-color: #1e293b;
+            border-right: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 30px 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: fixed;
+            height: 100vh;
+        }
+
+        .sidebar-brand h2 {
+            font-size: 1.5rem;
+            color: #3b82f6;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            margin-bottom: 4px;
+        }
+
+        .sidebar-brand p {
+            color: #64748b;
+            font-size: 0.85rem;
+        }
+
+        .nav-menu {
+            margin-top: 40px;
+            list-style: none;
+            flex-grow: 1;
+        }
+
+        .nav-item {
+            padding: 12px 16px;
+            color: #94a3b8;
+            font-size: 0.95rem;
+            font-weight: 500;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .nav-item.active {
+            background-color: rgba(59, 130, 246, 0.1);
+            color: #3b82f6;
+            font-weight: 600;
+        }
+
+        .nav-item:hover:not(.active) {
+            background-color: rgba(255, 255, 255, 0.02);
+            color: #f1f5f9;
+        }
+
+        .logout-btn {
+            display: block;
+            text-align: center;
+            padding: 12px;
+            background-color: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.2);
+            color: #fca5a5;
+            text-decoration: none;
+            font-weight: 600;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .logout-btn:hover {
+            background-color: #ef4444;
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(239, 68, 68, 0.2);
+        }
+
+        /* Workspace Core Wrapper */
+        .main-content {
+            margin-left: 280px;
+            flex-grow: 1;
+            padding: 40px;
+            max-width: 1200px;
+        }
+
+        /* Workspace Upper Header */
+        .header-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 32px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            padding-bottom: 24px;
+        }
+
+        .welcome-msg h1 {
+            font-size: 1.85rem;
+            font-weight: 600;
+            color: #ffffff;
+        }
+
+        .welcome-msg p {
+            color: #94a3b8;
+            font-size: 0.95rem;
+            margin-top: 4px;
+        }
+
+        /* Section Heads */
+        h3 {
+            font-size: 1.25rem;
+            color: #ffffff;
+            margin-bottom: 18px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Modular Profile Grid Layout */
+        .profile-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .info-card {
+            background-color: #1e293b;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 20px;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        .info-card:hover {
+            border-color: rgba(59, 130, 246, 0.2);
+        }
+
+        .info-card .card-label {
+            display: block;
+            color: #64748b;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .info-card .card-value {
+            color: #f1f5f9;
+            font-size: 1.1rem;
+            font-weight: 600;
+            word-break: break-word;
+        }
+
+        /* Address Highlight Treatment card */
+        .address-card {
+            grid-column: 1 / -1;
+            background: rgba(30, 41, 59, 0.4);
+        }
+
+        /* Custom Enterprise Tables */
+        .table-wrapper {
+            background-color: #1e293b;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        th {
+            background-color: #111827;
+            color: #94a3b8;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 16px 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        td {
+            padding: 16px 20px;
+            color: #cbd5e1;
+            font-size: 0.95rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.02);
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover td {
+            background-color: rgba(255, 255, 255, 0.01);
+            color: #ffffff;
+        }
+
+        .teacher-name {
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        .email-link {
+            color: #3b82f6;
+            text-decoration: none;
+        }
+
+        .email-link:hover {
+            text-decoration: underline;
+            color: #60a5fa;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="dashboard-container">
+        
+        <div class="sidebar">
+            <div class="sidebar-top">
+                <div class="sidebar-brand">
+                    <h2>Student Hub</h2>
+                    <p>Academic Portal</p>
+                </div>
+                <ul class="nav-menu">
+                    <li class="nav-item active">My Profile</li>
+                </ul>
+            </div>
+            <a href="{% url 'logout' %}" class="logout-btn">Logout Account</a>
+        </div>
+
+        <div class="main-content">
+            
+            <div class="header-section">
+                <div class="welcome-msg">
+                    <h1>Hello, {{ student.profile.user.username }}</h1>
+                    <p>Welcome to your personalized student insights workspace.</p>
+                </div>
+            </div>
+
+            <h3>Personal Academic Profile File</h3>
+            <div class="profile-grid">
+                <div class="info-card">
+                    <span class="card-label">Roll Number</span>
+                    <span class="card-value" style="color: #3b82f6;">{{ student.roll_number|default:"TBD" }}</span>
+                </div>
+                <div class="info-card">
+                    <span class="card-label">Allocated Class</span>
+                    <span class="card-value">{{ section.name|default:"Unassigned" }}</span>
+                </div>
+                <div class="info-card">
+                    <span class="card-label">Classroom Location</span>
+                    <span class="card-value">{% if section.floor %}Floor: {{ section.floor }}{% else %}TBDLocation{% endif %}</span>
+                </div>
+                <div class="info-card">
+                    <span class="card-label">Date of Birth</span>
+                    <span class="card-value">{{ student.date_of_birth|default:"-" }}</span>
+                </div>
+                <div class="info-card">
+                    <span class="card-label">Gender</span>
+                    <span class="card-value">{{ student.get_gender_display|default:"-" }}</span>
+                </div>
+                <div class="info-card">
+                    <span class="card-label">Blood Type Group</span>
+                    <span class="card-value" style="color: #fca5a5;">{{ student.blood_group|default:"-" }}</span>
+                </div>
+                <div class="info-card">
+                    <span class="card-label">Parent / Guardian</span>
+                    <span class="card-value">{{ student.parent_name }}</span>
+                </div>
+                <div class="info-card">
+                    <span class="card-label">Parent Contact Line</span>
+                    <span class="card-value">{{ student.parent_phone|default:"-" }}</span>
+                </div>
+                <div class="info-card">
+                    <span class="card-label">Emergency Point-of-Contact</span>
+                    <span class="card-value">{{ student.emergency_contact_name|default:"-" }}</span>
+                </div>
+                <div class="info-card">
+                    <span class="card-label">Emergency Phone</span>
+                    <span class="card-value">{{ student.emergency_contact_phone|default:"-" }}</span>
+                </div>
+                
+                <div class="info-card address-card">
+                    <span class="card-label">Home Residential Address</span>
+                    <span class="card-value">{{ student.residential_address|default:"No recorded address on file." }}</span>
+                </div>
+            </div>
+
+            <h3>Your Curricular Handlers</h3>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Subject Department</th>
+                            <th>Instructor / Handler Name</th>
+                            <th>Contact Email</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Mathematics Department</strong></td>
+                            <td class="teacher-name">{{ section.maths_teacher.profile.user.username|default:"Not Assigned" }}</td>
+                            <td>
+                                {% if section.maths_teacher.email_address %}
+                                    <a class="email-link" href="mailto:{{ section.maths_teacher.email_address }}">{{ section.maths_teacher.email_address }}</a>
+                                {% else %}
+                                    -
+                                {% endif %}
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>General Sciences Department</strong></td>
+                            <td class="teacher-name">{{ section.science_teacher.profile.user.username|default:"Not Assigned" }}</td>
+                            <td>
+                                {% if section.science_teacher.email_address %}
+                                    <a class="email-link" href="mailto:{{ section.science_teacher.email_address }}">{{ section.science_teacher.email_address }}</a>
+                                {% else %}
+                                    -
+                                {% endif %}
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>English Language Department</strong></td>
+                            <td class="teacher-name">{{ section.english_teacher.profile.user.username|default:"Not Assigned" }}</td>
+                            <td>
+                                {% if section.english_teacher.email_address %}
+                                    <a class="email-link" href="mailto:{{ section.english_teacher.email_address }}">{{ section.english_teacher.email_address }}</a>
+                                {% else %}
+                                    -
+                                {% endif %}
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>

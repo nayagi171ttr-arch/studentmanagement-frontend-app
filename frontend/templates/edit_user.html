@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modify Profile Records</title>
+    <style>
+        /* Modern Reset and System Base Elements */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: #0f172a; /* Consistent deep slate dark mode */
+            color: #f8fafc;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+        }
+
+        /* Core Modification Panel Layout */
+        .edit-container {
+            width: 100%;
+            max-width: 760px;
+            background-color: #1e293b;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+        }
+
+        /* Typography & Header Branding */
+        .header-block {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+
+        h2 {
+            font-size: 1.65rem;
+            color: #ffffff;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+        }
+
+        .role-badge {
+            display: inline-block;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            padding: 4px 10px;
+            border-radius: 4px;
+            margin-left: 8px;
+            vertical-align: middle;
+        }
+
+        .role-staff { background-color: rgba(59, 130, 246, 0.15); color: #60a5fa; }
+        .role-student { background-color: rgba(16, 185, 129, 0.15); color: #34d399; }
+
+        /* Form Structure Elements */
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        label {
+            display: block;
+            color: #94a3b8;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Clean Functional Inputs & Custom Select Elements */
+        input[type="text"],
+        input[type="email"],
+        input[type="date"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px 16px;
+            background: rgba(15, 23, 42, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            color: #ffffff;
+            font-size: 0.95rem;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: #3b82f6;
+            background: rgba(15, 23, 42, 0.7);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+        }
+
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        /* Dropdown Clean Up Arrow */
+        select {
+            appearance: none;
+            -webkit-appearance: none;
+            background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'></polyline></svg>");
+            background-repeat: no-repeat;
+            background-position: right 16px center;
+            background-size: 14px;
+            cursor: pointer;
+        }
+
+        select option {
+            background-color: #1e293b;
+            color: #ffffff;
+        }
+
+        /* Multi-Column Fieldset Grid Subtitle Styling */
+        fieldset {
+            border: none;
+            margin-top: 10px;
+        }
+
+        legend {
+            color: #3b82f6;
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 24px;
+            padding-bottom: 6px;
+            border-bottom: 1px solid rgba(59, 130, 246, 0.2);
+            width: 100%;
+        }
+
+        .grid-layout {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px 24px;
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        /* Action Buttons Area Flow */
+        .action-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 40px;
+            padding-top: 24px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        button[type="submit"] {
+            background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+            color: #ffffff;
+            border: none;
+            padding: 14px 28px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(29, 78, 216, 0.25);
+            transition: all 0.2s ease;
+        }
+
+        button[type="submit"]:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 16px rgba(29, 78, 216, 0.35);
+            background: linear-gradient(135deg, #60a5fa 0%, #2563eb 100%);
+        }
+
+        .discard-btn {
+            color: #94a3b8;
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .discard-btn:hover {
+            color: #f87171;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="edit-container">
+        
+        <!-- Header Section -->
+        <div class="header-block">
+            <h2>
+                Modifying Profile: {{ profile.user.username }}
+                <span class="role-badge {% if profile.role == 'staff' %}role-staff{% else %}role-student{% endif %}">
+                    {{ profile.role }}
+                </span>
+            </h2>
+        </div>
+
+        <!-- Form Layout Base Execution -->
+        <form method="POST">
+            {% csrf_token %}
+            
+            <!-- Global Parameters Account Level -->
+            <div class="form-group">
+                <label for="username">System Account Username Check</label>
+                <input type="text" id="username" name="username" value="{{ profile.user.username }}" required>
+            </div>
+
+            <!-- STAFF SPECIFIC CONDITIONAL BLOCK -->
+            {% if profile.role == 'staff' %}
+            <fieldset>
+                <legend>Staff Professional Parameters</legend>
+                <div class="grid-layout">
+                    
+                    <div class="form-group">
+                        <label>Staff ID Code</label>
+                        <input type="text" name="staff_id_code" value="{{ profile.staffdetails.staff_id_code }}">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Department Assignment</label>
+                        <input type="text" name="department" value="{{ profile.staffdetails.department }}">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Highest Professional Qualification</label>
+                        <input type="text" name="qualification" value="{{ profile.staffdetails.qualification }}">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Phone Contact</label>
+                        <input type="text" name="phone_number" value="{{ profile.staffdetails.phone_number }}">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" name="email_address" value="{{ profile.staffdetails.email_address }}">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Gender</label>
+                        <select name="gender">
+                            <option value="M" {% if profile.staffdetails.gender == 'M' %}selected{% endif %}>Male</option>
+                            <option value="F" {% if profile.staffdetails.gender == 'F' %}selected{% endif %}>Female</option>
+                            <option value="O" {% if profile.staffdetails.gender == 'O' %}selected{% endif %}>Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Blood Group</label>
+                        <input type="text" name="blood_group" value="{{ profile.staffdetails.blood_group }}">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Date of Joining</label>
+                        <input type="date" name="date_of_joining" value="{{ profile.staffdetails.date_of_joining|date:'Y-m-d' }}">
+                    </div>
+
+                </div>
+            </fieldset>
+            {% endif %}
+
+            <!-- STUDENT SPECIFIC CONDITIONAL BLOCK -->
+            {% if profile.role == 'student' %}
+            <fieldset>
+                <legend>Student Profile Parameters</legend>
+                <div class="grid-layout">
+                    
+                    <div class="form-group">
+                        <label>Roll Number Assignment</label>
+                        <input type="text" name="roll_number" value="{{ profile.studentdetails.roll_number }}">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Allocate Classroom Section</label>
+                        <select name="section">
+                            <option value="">-- No Class Allocation --</option>
+                            {% for sec in sections %}
+                            <option value="{{ sec.id }}" {% if profile.studentdetails.assigned_section.id == sec.id %}selected{% endif %}>{{ sec.name }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Parent/Guardian Legal Name</label>
+                        <input type="text" name="parent_name" value="{{ profile.studentdetails.parent_name }}" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Parent Phone Contact Line</label>
+                        <input type="text" name="parent_phone" value="{{ profile.studentdetails.parent_phone }}">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Emergency Point-of-Contact Name</label>
+                        <input type="text" name="emergency_contact_name" value="{{ profile.studentdetails.emergency_contact_name }}">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Emergency Phone Line</label>
+                        <input type="text" name="emergency_contact_phone" value="{{ profile.studentdetails.emergency_contact_phone }}">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Date of Birth</label>
+                        <input type="date" name="date_of_birth" value="{{ profile.studentdetails.date_of_birth|date:'Y-m-d' }}">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Gender Group</label>
+                        <select name="gender">
+                            <option value="M" {% if profile.studentdetails.gender == 'M' %}selected{% endif %}>Male</option>
+                            <option value="F" {% if profile.studentdetails.gender == 'F' %}selected{% endif %}>Female</option>
+                            <option value="O" {% if profile.studentdetails.gender == 'O' %}selected{% endif %}>Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Blood Type Group Designation</label>
+                        <input type="text" name="blood_group" value="{{ profile.studentdetails.blood_group }}">
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label>Residential Postal Address</label>
+                        <textarea name="residential_address">{{ profile.studentdetails.residential_address }}</textarea>
+                    </div>
+
+                </div>
+            </fieldset>
+            {% endif %}
+
+            <!-- Foot Operations Row Container -->
+            <div class="action-row">
+                <a class="discard-btn" href="javascript:history.back()">Discard Modifications</a>
+                <button type="submit">Commit All Modifications</button>
+            </div>
+
+        </form>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staff Workspace - Dashboard</title>
+    <style>
+        /* Modern Reset and Base Elements */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: #0f172a; /* Deep slate background matching authentication */
+            color: #f8fafc;
+            min-height: 100vh;
+            display: flex;
+        }
+
+        /* Dashboard Layout Wrapper */
+        .dashboard-container {
+            display: flex;
+            width: 100%;
+        }
+
+        /* Sidebar Navigation Layout */
+        .sidebar {
+            width: 280px;
+            background-color: #1e293b;
+            border-right: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 30px 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: fixed;
+            height: 100vh;
+        }
+
+        .sidebar-brand h2 {
+            font-size: 1.5rem;
+            color: #3b82f6;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            margin-bottom: 4px;
+        }
+
+        .sidebar-brand p {
+            color: #64748b;
+            font-size: 0.85rem;
+        }
+
+        .nav-menu {
+            margin-top: 40px;
+            list-style: none;
+            flex-grow: 1;
+        }
+
+        .nav-item {
+            padding: 12px 16px;
+            color: #94a3b8;
+            font-size: 0.95rem;
+            font-weight: 500;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-item.active {
+            background-color: rgba(59, 130, 246, 0.1);
+            color: #3b82f6;
+            font-weight: 600;
+        }
+
+        .nav-item:hover:not(.active) {
+            background-color: rgba(255, 255, 255, 0.02);
+            color: #f1f5f9;
+        }
+
+        .logout-btn {
+            display: block;
+            text-align: center;
+            padding: 12px;
+            background-color: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.2);
+            color: #fca5a5;
+            text-decoration: none;
+            font-weight: 600;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .logout-btn:hover {
+            background-color: #ef4444;
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(239, 68, 68, 0.2);
+        }
+
+        /* Main Workspace Panel */
+        .main-content {
+            margin-left: 280px;
+            flex-grow: 1;
+            padding: 40px;
+            max-width: 1200px;
+        }
+
+        /* Workspace Header Section */
+        .header-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 32px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            padding-bottom: 24px;
+        }
+
+        .welcome-msg h1 {
+            font-size: 1.85rem;
+            font-weight: 600;
+            color: #ffffff;
+        }
+
+        .welcome-msg p {
+            color: #94a3b8;
+            font-size: 0.95rem;
+            margin-top: 4px;
+        }
+
+        /* Profile Block Cards Layout Grid */
+        .profile-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .info-card {
+            background-color: #1e293b;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .info-card .card-label {
+            color: #64748b;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .info-card .card-value {
+            color: #f1f5f9;
+            font-size: 1.15rem;
+            font-weight: 600;
+        }
+
+        /* Subject Handling Lists */
+        .section-block {
+            background: rgba(30, 41, 59, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 40px;
+        }
+
+        .section-block h3 {
+            font-size: 1.2rem;
+            margin-bottom: 16px;
+            color: #3b82f6;
+            font-weight: 600;
+        }
+
+        .handling-list {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .handling-badge {
+            background-color: #0f172a;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            color: #cbd5e1;
+        }
+
+        .handling-badge strong {
+            color: #ffffff;
+        }
+
+        .role-tag {
+            font-size: 0.8rem;
+            background-color: rgba(59, 130, 246, 0.15);
+            color: #60a5fa;
+            padding: 2px 8px;
+            border-radius: 4px;
+            margin-left: 6px;
+            font-weight: 600;
+        }
+
+        /* Modernized Data Tables Layout */
+        .table-title-area {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .table-title-area h3 {
+            font-size: 1.25rem;
+            color: #ffffff;
+        }
+
+        .counter-badge {
+            background-color: #3b82f6;
+            color: #ffffff;
+            font-size: 0.85rem;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 20px;
+        }
+
+        .table-wrapper {
+            background-color: #1e293b;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        th {
+            background-color: #111827;
+            color: #94a3b8;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 16px 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        td {
+            padding: 16px 20px;
+            color: #cbd5e1;
+            font-size: 0.95rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.02);
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover td {
+            background-color: rgba(255, 255, 255, 0.01);
+            color: #ffffff;
+        }
+
+        .empty-row {
+            text-align: center;
+            color: #64748b;
+            font-style: italic;
+            padding: 30px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="dashboard-container">
+        
+        <div class="sidebar">
+            <div class="sidebar-top">
+                <div class="sidebar-brand">
+                    <h2>Staff Workspace</h2>
+                    <p>Academy Portal</p>
+                </div>
+                <ul class="nav-menu">
+                    <li class="nav-item active">Dashboard Overview</li>
+                </ul>
+            </div>
+            <a href="{% url 'logout' %}" class="logout-btn">Logout Account</a>
+        </div>
+
+        <div class="main-content">
+            
+            <div class="header-section">
+                <div class="welcome-msg">
+                    <h1>Welcome, {{ staff.profile.user.username }}</h1>
+                    <p>Authorized access point for tracking assigned section rosters.</p>
+                </div>
+            </div>
+
+            <div class="profile-grid">
+                <div class="info-card">
+                    <span class="card-label">Staff Code</span>
+                    <span class="card-value">{{ staff.staff_id_code|default:"Not Allocated" }}</span>
+                </div>
+                <div class="info-card">
+                    <span class="card-label">Department</span>
+                    <span class="card-value">{{ staff.department }}</span>
+                </div>
+                <div class="info-card">
+                    <span class="card-label">Qualifications</span>
+                    <span class="card-value">{{ staff.qualification|default:"-" }}</span>
+                </div>
+                <div class="info-card">
+                    <span class="card-label">Contact Phone</span>
+                    <span class="card-value">{{ staff.phone_number|default:"-" }}</span>
+                </div>
+                <div class="info-card">
+                    <span class="card-label">Email Address</span>
+                    <span class="card-value">{{ staff.email_address|default:"-" }}</span>
+                </div>
+                <div class="info-card">
+                    <span class="card-label">Blood Group</span>
+                    <span class="card-value">{{ staff.blood_group|default:"-" }}</span>
+                </div>
+            </div>
+
+            <div class="section-block">
+                <h3>Your Assigned Handling Responsibilities:</h3>
+                <ul class="handling-list">
+                    {% for sec in sections %}
+                        <li class="handling-badge">
+                            <strong>{{ sec.name }}</strong> (Room {{ sec.room_number|default:"TBD" }}) &mdash;
+                            {% if sec.maths_teacher == staff %}<span class="role-tag">Maths</span>{% endif %}
+                            {% if sec.science_teacher == staff %}<span class="role-tag">Science</span>{% endif %}
+                            {% if sec.english_teacher == staff %}<span class="role-tag">English</span>{% endif %}
+                        </li>
+                    {% empty %}
+                        <li style="color: #64748b; list-style: none;">You haven't been assigned to handle any subjects yet.</li>
+                    {% endfor %}
+                </ul>
+            </div>
+
+            <div class="table-title-area">
+                <h3>Roster list of Students within Handled Areas</h3>
+                <span class="counter-badge">Total Count: {{ student_count }}</span>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Roll No</th>
+                            <th>Student Name</th>
+                            <th>Class Room Group</th>
+                            <th>Parent Name</th>
+                            <th>Emergency Phone</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for std in students %}
+                        <tr>
+                            <td><strong>{{ std.roll_number|default:"-" }}</strong></td>
+                            <td style="color: #ffffff; font-weight: 500;">{{ std.profile.user.username }}</td>
+                            <td>{{ std.assigned_section.name }}</td>
+                            <td>{{ std.parent_name }}</td>
+                            <td>{{ std.emergency_contact_phone|default:"-" }}</td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="5" class="empty-row">No student lists available for your handled sections.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>

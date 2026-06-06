@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apex Academy — Institutional Portal</title>
+    <style>
+        /* Modern System Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: #0f172a; /* Pure deep slate dashboard background */
+            color: #ffffff;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Solid High-Contrast Top Navigation Header bar */
+        .navbar {
+            position: sticky;
+            top: 0;
+            background-color: #1e293b; /* Solid card container slate */
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            z-index: 1000;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 76px;
+        }
+
+        .nav-logo {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: #ffffff;
+            text-decoration: none;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-logo span {
+            color: #3b82f6; /* Premium Electric Blue */
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 36px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #94a3b8;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.2s ease;
+        }
+
+        .nav-links a:hover {
+            color: #3b82f6;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        /* Safe Button Component Architecture (No Complex Filters) */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background-color 0.2s, transform 0.2s;
+        }
+
+        .btn-text {
+            color: #94a3b8;
+        }
+
+        .btn-text:hover {
+            color: #ffffff;
+        }
+
+        .btn-outline {
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: #ffffff;
+            background-color: rgba(255, 255, 255, 0.02);
+        }
+
+        .btn-outline:hover {
+            border-color: #3b82f6;
+            background-color: rgba(59, 130, 246, 0.1);
+        }
+
+        .btn-primary {
+            background-color: #3b82f6;
+            color: #ffffff;
+        }
+
+        .btn-primary:hover {
+            background-color: #2563eb;
+            transform: translateY(-1px);
+        }
+
+        .btn-large {
+            padding: 14px 32px;
+            font-size: 0.95rem;
+        }
+
+        /* Hero Layout Container */
+        .hero {
+            padding: 100px 0 120px 0;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 64px;
+            align-items: center;
+        }
+
+        .announcement-badge {
+            display: inline-block;
+            background-color: rgba(59, 130, 246, 0.15);
+            color: #60a5fa;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            padding: 6px 14px;
+            border-radius: 4px;
+            margin-bottom: 24px;
+            border: 1px solid rgba(59, 130, 246, 0.2);
+        }
+
+        /* Fixed High-Contrast Heading Structure */
+        .hero h2 {
+            font-size: 3.5rem;
+            line-height: 1.2;
+            font-weight: 700;
+            letter-spacing: -1.5px;
+            margin-bottom: 24px;
+            color: #ffffff; /* Explicit base fallback */
+        }
+
+        .hero h2 span {
+            color: #60a5fa; /* Clean, solid soft neon blue text color */
+            background: none !important;
+            -webkit-text-fill-color: initial !important;
+            display: inline;
+        }
+
+        .hero-p {
+            font-size: 1.15rem;
+            color: #94a3b8;
+            margin-bottom: 40px;
+            max-width: 580px;
+        }
+
+        .hero-actions {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        /* Secure Flat UI Mockup Box Component */
+        .hero-visual {
+            display: flex;
+            justify-content: center;
+        }
+
+        .dashboard-mockup {
+            background-color: #1e293b;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 14px;
+            width: 100%;
+            max-width: 480px;
+            padding: 24px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .mockup-header {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 24px;
+        }
+
+        .mockup-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+
+        .mockup-block {
+            background-color: rgba(15, 23, 42, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 16px;
+        }
+
+        .mockup-line {
+            height: 10px;
+            background-color: rgba(255, 255, 255, 0.08);
+            border-radius: 4px;
+            margin-bottom: 10px;
+        }
+
+        /* System Grid Layout Module Cards Section */
+        .features {
+            padding: 100px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            background-color: #0b0f19;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 72px;
+        }
+
+        .section-header h3 {
+            font-size: 2.25rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            margin-bottom: 16px;
+        }
+
+        .section-header p {
+            color: #94a3b8;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 28px;
+        }
+
+        .feature-card {
+            background-color: #1e293b;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            padding: 36px;
+        }
+
+        .feature-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 42px;
+            height: 42px;
+            background-color: rgba(15, 23, 42, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            color: #3b82f6;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            margin-bottom: 24px;
+            font-weight: bold;
+        }
+
+        .feature-card h4 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .feature-card p {
+            font-size: 0.95rem;
+            color: #94a3b8;
+            line-height: 1.6;
+        }
+
+        footer {
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 48px 0;
+            background-color: #070a12;
+            text-align: center;
+            font-size: 0.85rem;
+            color: #475569;
+        }
+
+        /* Grid Breakpoint Responsive Adjustments */
+        @media (max-width: 968px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 56px;
+            }
+            .hero-content {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+            }
+            .hero-actions {
+                justify-content: center;
+            }
+            .nav-links {
+                display: none;
+            }
+            .hero h2 {
+                font-size: 2.75rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Professional Fixed Navigation Menu Framework -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="#" class="nav-logo">
+                Apex<span>Academy</span>
+            </a>
+            
+            <ul class="nav-links">
+                <li><a href="#features">Portals Matrix</a></li>
+                <li><a href="#features">Architecture</a></li>
+                <li><a href="mailto:admin@apexacademy.edu">System Status</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <a href="{% url 'login' %}" class="btn btn-text">Sign In</a>
+                <a href="{% url 'register' %}" class="btn btn-outline">Register Profile</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Clean Main Splitted Dashboard Theme Hero -->
+    <main class="hero">
+        <div class="container hero-grid">
+            
+            <div class="hero-content">
+                <div class="announcement-badge">Core Academic Framework</div>
+                <h2>The Central Node for <span>School Operations</span></h2>
+                <p class="hero-p">
+                    A secure, production-ready environment configured to map dynamic class allocations, orchestrate personnel registries, and streamline staff-to-subject handovers.
+                </p>
+                <div class="hero-actions">
+                    <a href="{% url 'login' %}" class="btn btn-primary btn-large">Enter Enterprise Portal</a>
+                    <a href="{% url 'register' %}" class="btn btn-outline btn-large">Account Registration</a>
+                </div>
+            </div>
+
+            <!-- Interface Mockup Module Layout (Flat Layout Engine Safeguard) -->
+            <div class="hero-visual">
+                <div class="dashboard-mockup">
+                    <div class="mockup-header">
+                        <div class="mockup-dot" style="background-color:#ef4444;"></div>
+                        <div class="mockup-dot" style="background-color:#f59e0b;"></div>
+                        <div class="mockup-dot" style="background-color:#10b981;"></div>
+                    </div>
+                    <div class="mockup-block">
+                        <div class="mockup-line" style="width: 35%; background-color: #3b82f6;"></div>
+                        <div class="mockup-line" style="width: 75%;"></div>
+                        <div class="mockup-line" style="width: 60%;"></div>
+                    </div>
+                    <div class="mockup-block" style="margin-bottom:0;">
+                        <div class="mockup-line" style="width: 20%; background-color: #6366f1;"></div>
+                        <div class="mockup-line" style="width: 90%;"></div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- System Sections Portals Overview Grid -->
+    <section id="features" class="features">
+        <div class="container">
+            
+            <div class="section-header">
+                <h3>Built for Secure Data Flow</h3>
+                <p>The centralized hub maps three specialized dashboard arrays built to integrate with identical theme properties.</p>
+            </div>
+
+            <div class="features-grid">
+                
+                <div class="feature-card">
+                    <div class="feature-badge">01</div>
+                    <h4>Global Administration</h4>
+                    <p>Modify sensitive staff profiles, update contact matrices, and reassign system-wide section assignments from a unified command line.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-badge">02</div>
+                    <h4>Academic Handlers Desk</h4>
+                    <p>Enables certified instructors to lookup assigned student cohorts, department parameters, and core contact indicators dynamically.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-badge">03</div>
+                    <h4>Student Information Core</h4>
+                    <p>Provides clear analytical access to personal profiles, class legal names, assigned classroom sections, and key subject teachers.</p>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Base Operations Row Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Apex Academy Institutional Portal. All dashboard relays secure.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
